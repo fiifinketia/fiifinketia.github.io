@@ -93,7 +93,7 @@ ul { margin: 0; padding: 0; }
   .nav { gap: .9rem; }
   .nav-links { gap: .9rem; }
   .nav-links a { font-size: .88rem; }
-  .nav-links li:first-child { display: none; }
+  .nav-links li:nth-child(-n+2) { display: none; }
 }
 
 /* ---------- hero ---------- */
@@ -181,6 +181,31 @@ ul { margin: 0; padding: 0; }
   .tl-place { display: inline; }
   .tl-place::before { content: " · "; }
 }
+
+/* agents */
+.agent-grid { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1rem; }
+.agent {
+  position: relative; display: flex; flex-direction: column; gap: .85rem;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 1.4rem 1.35rem 1.3rem; box-shadow: var(--shadow); transition: transform .2s, border-color .2s;
+}
+.agent:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.agent-top { display: flex; align-items: center; gap: .85rem; }
+.agent-avatar {
+  display: grid; place-items: center; flex: none; width: 2.8rem; height: 2.8rem; border-radius: 50%;
+  background: var(--accent); color: var(--accent-ink); font: 700 1.2rem/1 var(--serif);
+}
+.agent h3 { font: 600 1.35rem/1.1 var(--serif); }
+.agent-org { color: var(--muted); font-size: .9rem; line-height: 1.4; margin-top: .3rem; }
+.agent-org strong { color: var(--ink); font-weight: 600; }
+.agent-langs { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; }
+.agent-langs li { font-size: .78rem; font-weight: 650; padding: .2rem .65rem; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+.agent > p { color: var(--muted); font-size: .96rem; }
+.agent-call { margin-top: auto; font-weight: 650; text-decoration: none; }
+.agent-call::after { content: ""; position: absolute; inset: 0; } /* whole card clickable */
+.agent-call span { display: inline-block; transition: transform .15s; }
+.agent:hover .agent-call span { transform: translateX(3px); }
+.agent-note { color: var(--muted); font-size: .88rem; margin-top: 1.1rem; }
 
 /* projects */
 .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1.2rem; }
